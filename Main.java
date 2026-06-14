@@ -1,94 +1,44 @@
-public class main {
-    public static void main(String[] args) {
-        int quantidade = 1;
+import java.util.Scanner;
+public class Main {
+    public static int Algarismo(String s) {
+        int resultado = 0;
+        int anterior = 0;
 
-        if (args.length > 0) {
-            try {
-                quantidade = Integer.parseInt(args[0]);
-                if (quantidade < 1) {
-                    System.out.println("Informe um número de dados maior ou igual a 1.");
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Uso: java main [quantidade_de_dados]");
-                System.out.println("Exemplo: java main 2");
-                return;
+        for (int i = s.length() - 1; i >= 0; i--) {
+            int atual = valorSimbolo(s.charAt(i));
+            if (atual < anterior) {
+                resultado -= atual;
+            } else {
+                resultado += atual;
             }
+            anterior = atual;
         }
-
-        for (int i = 1; i <= quantidade; i++) {
-            int valor = (int) (Math.random() * 6) + 1;
-            System.out.println("Dado " + i + ": " + valor);
-            imprimirDado(valor);
-            if (i < quantidade) {
-                System.out.println();
-            }
+        return resultado;
+    }
+    private static int valorSimbolo(char c) {
+        switch (c) {
+            case 'I': return 1;
+            case 'V': return 5;
+            case 'X': return 10;
+            case 'L': return 50;
+            case 'C': return 100;
+            case 'D': return 500;
+            case 'M': return 1000;
+            default:  return 0;
         }
     }
 
-    private static void imprimirDado(int valor) {
-        String[] desenho;
-        switch (valor) {
-            case 1:
-                desenho = new String[]{
-                    "+-------+",
-                    "|       |",
-                    "|   o   |",
-                    "|       |",
-                    "+-------+"
-                };
-                break;
-            case 2:
-                desenho = new String[]{
-                    "+-------+",
-                    "| o     |",
-                    "|       |",
-                    "|     o |",
-                    "+-------+"
-                };
-                break;
-            case 3:
-                desenho = new String[]{
-                    "+-------+",
-                    "| o     |",
-                    "|   o   |",
-                    "|     o |",
-                    "+-------+"
-                };
-                break;
-            case 4:
-                desenho = new String[]{
-                    "+-------+",
-                    "| o   o |",
-                    "|       |",
-                    "| o   o |",
-                    "+-------+"
-                };
-                break;
-            case 5:
-                desenho = new String[]{
-                    "+-------+",
-                    "| o   o |",
-                    "|   o   |",
-                    "| o   o |",
-                    "+-------+"
-                };
-                break;
-            case 6:
-                desenho = new String[]{
-                    "+-------+",
-                    "| o   o |",
-                    "| o   o |",
-                    "| o   o |",
-                    "+-------+"
-                };
-                break;
-            default:
-                desenho = new String[]{"Valor incorreto"};
+    public static void main(String[] args) {
+        if (args.length > 0) {
+            String algarismos = String.join("", args);
+            int valor = Algarismo(algarismos);
+            System.out.println(valor);
+            return;
         }
-
-        for (String linha : desenho) {
-            System.out.println(linha);
-        }
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Informe o algarismo: ");
+        String algarismos = sc.nextLine();
+        int valor = Algarismo(algarismos);
+        System.out.println(valor);
     }
 }
